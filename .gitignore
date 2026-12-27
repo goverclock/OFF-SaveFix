@@ -1,0 +1,13 @@
+*.lsd
+*.bak
+*.tmp
+*.exe
+*.lmu
+*.ldb
+*.lmt
+*.pdb
+*.zip
+/bin/
+/obj/
+.vs/
+__pycache__/
