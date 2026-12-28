@@ -1,0 +1,7 @@
+1. Close OFF. Right-click your game shortcut and choose Open file location.
+2. Copy OFF-SaveFix-EN.exe next to RPG_RT.exe. Double-click OFF-SaveFix-EN.exe.
+3. Check your slot number. Select the row marked "Slow movement detected" and click "Back up and repair".
+4. When Activity shows "Repaired", close the tool. Start OFF and load the same slot.
+
+Your original save is backed up in the game folder as a .bak file.
+Original RPG Maker 2003 version only. Compatibility varies by translation.

@@ -3,7 +3,7 @@ from pathlib import Path
 import subprocess
 import tempfile
 
-exe = Path(__file__).resolve().parents[1] / "bin" / "OFF-SaveFix.exe"
+build = Path(__file__).resolve().parents[1] / "bin"
 
 
 def varint(n):
@@ -32,17 +32,18 @@ def run(path):
     return subprocess.run([exe, "--batch", path], timeout=10).returncode
 
 
-with tempfile.TemporaryDirectory() as tmp:
-    folder = Path(tmp)
-    path = folder / "Save01.lsd"
-    for raw, expected in [(sample(4), 0), (sample(3), 2), (sample(done=False), 2),
-                          (sample(face=b"other"), 2), (sample()[:-1], 2), (b"", 2)]:
-        path.write_bytes(raw)
-        assert run(path) == expected
-        assert path.read_bytes() == raw and not list(folder.glob("*.bak"))
-    path.write_bytes(sample())
-    assert run(path) == 1 and path.read_bytes() == sample(4)
-    assert run(path) == 0
-    backup, = folder.glob("*.bak")
-    assert backup.read_bytes() == sample()
-    print("PASS")
+for exe in (build / "OFF-SaveFix.exe", build / "OFF-SaveFix-EN.exe"):
+    with tempfile.TemporaryDirectory() as tmp:
+        folder = Path(tmp)
+        path = folder / "Save01.lsd"
+        for raw, expected in [(sample(4), 0), (sample(3), 2), (sample(done=False), 2),
+                              (sample(face=b"other"), 2), (sample()[:-1], 2), (b"", 2)]:
+            path.write_bytes(raw)
+            assert run(path) == expected
+            assert path.read_bytes() == raw and not list(folder.glob("*.bak"))
+        path.write_bytes(sample())
+        assert run(path) == 1 and path.read_bytes() == sample(4)
+        assert run(path) == 0
+        backup, = folder.glob("*.bak")
+        assert backup.read_bytes() == sample()
+        print(exe.name, "PASS")

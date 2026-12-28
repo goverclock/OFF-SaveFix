@@ -1,5 +1,7 @@
 # OFF 存档速度修复工具
 
+**简体中文** · [English README](README.en.md) · [Download English EXE](https://github.com/goverclock/OFF-SaveFix/releases/latest/download/OFF-SaveFix-EN.exe)
+
 原版 OFF 第三区坐单轨车到达 AREA 4 后，如果击球手一直走得很慢，读档也没用，可以用这个 Windows 小工具修复已有存档。
 
 **[下载 OFF-SaveFix.exe](https://github.com/goverclock/OFF-SaveFix/releases/latest/download/OFF-SaveFix.exe)** · [中文使用说明](guide.txt) · [所有版本](https://github.com/goverclock/OFF-SaveFix/releases)
@@ -41,7 +43,7 @@ OFF/
 
 ## 构建和测试
 
-在带 .NET Framework 4.x 编译器的 Windows 上运行 `build.cmd`，生成 `bin\OFF-SaveFix.exe`。如已安装 Python 3.9 或更高版本，运行 `python tests\test.py` 测试合成样本。仓库不含游戏资源或玩家存档。
+在带 .NET Framework 4.x 编译器的 Windows 上运行 `build.cmd`，生成中文版 `bin\OFF-SaveFix.exe` 和英文版 `bin\OFF-SaveFix-EN.exe`。如已安装 Python 3.9 或更高版本，运行 `python tests\test.py` 测试合成样本。仓库不含游戏资源或玩家存档。
 
 批处理模式为 `OFF-SaveFix.exe --batch Save01.lsd Save02.lsd`，会直接执行修复。退出码取所有输入中的最高值，0 表示正常，1 表示已修复，2 表示有文件跳过或出错。
 
